@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deskside — AI Interview Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="lamp-glow"></div>
+
+<header class="topbar">
+  <div class="brand">
+    Deskside
+  </div>
+  <p class="tagline">AI interview prep, one card at a time</p>
+</header>
+
+<main class="page">
+
+  <section class="intro">
+  <span class="intro-badge">⚡ Powered by the Gemini API</span>
+  <h1>Build your own <span class="highlight-text">interview deck</span>.</h1>
+  <p>Tell Deskside the <span class="keyword">role</span>, the <span class="keyword">stack</span>, and your <span class="keyword">experience level</span>. It writes a stack of index cards — question on the front, model answer on the back — using the <span class="keyword">Gemini API</span>.</p>
+  <div class="floating-icon">🗂️</div>
+</section>
+
+  <section class="setup-card">
+    <h2>Set up your deck</h2>
+
+    <form id="generator-form">
+      <div class="field">
+        <label for="role">💼 Role you're interviewing for</label>
+        <input type="text" id="role" name="role" placeholder="e.g. Frontend Developer" required>
+      </div>
+
+      <div class="field">
+        <label for="stack">🛠️ Tech stack / skills</label>
+        <input type="text" id="stack" name="stack" placeholder="e.g. JavaScript, React, CSS" required>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="level">📊 Experience level</label>
+          <select id="level" name="level">
+            <option value="fresher / entry-level">Fresher / entry-level</option>
+            <option value="junior">Junior</option>
+            <option value="mid-level" selected>Mid-level</option>
+            <option value="senior">Senior</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="count">🗂️ Number of cards</label>
+          <select id="count" name="count">
+  <option value="5" selected>5</option>
+  <option value="8">8</option>
+  <option value="10">10</option>
+  <option value="12">12</option>
+  <option value="15">15</option>
+  <option value="20">20</option>
+</select>
+        </div>
+      </div>
+
+      <div class="field key-field">
+        <label for="api-key">🔑 Gemini API key</label>
+        <input type="password" id="api-key" name="api-key" placeholder="Paste your key" required autocomplete="off">
+        <label class="remember">
+          <input type="checkbox" id="remember-key">
+          Remember key on this device
+        </label>
+      </div>
+
+      <button type="submit" class="generate-btn" id="generate-btn">
+        <span class="btn-label">Generate deck</span>
+      </button>
+    </form>
+  </section>
+
+  <section class="deck-section">
+    <div id="status" class="status" hidden></div>
+
+    <div id="empty-state" class="empty-state">
+      <p>Your deck is empty. Fill in the setup card above and generate your first stack of questions.</p>
+    </div>
+<div id="progress-dots" class="progress-dots" hidden></div>
+<div id="deck" class="deck" hidden></div>
+    <div id="deck" class="deck" hidden></div>
+  </section>
+
+</main>
+
+
+<script src="script.js"></script>
+</body>
+</html>
